@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Ticket } from './ticket.interface.js';
 import { CreateTicketDto } from './dto/create-ticket.dto.js';
+import { UpdateTicketsDto } from './dto/update-tickets.dto.js';
 @Injectable()
 export class TicketsService {
   //build a json
@@ -36,8 +37,7 @@ export class TicketsService {
       priority: 'low',
       status: 'closed',
       createdAt: '2026-09-04T08:45:00.00Z',
-    }
-    
+    },
   ];
 
   private nextTricketId = 5;
@@ -69,18 +69,25 @@ export class TicketsService {
   }
 
   //------Create ticket--------
-  create(CreateTicketDto:CreateTicketDto) {
+  create(CreateTicketDto: CreateTicketDto) {
     const ticket: Ticket = {
       id: this.nextTricketId++,
       subject: CreateTicketDto.subject,
       description: CreateTicketDto.description,
-      status: "open",
+      status: 'open',
       priority: CreateTicketDto.priority,
       createdAt: new Date().toISOString(),
     };
 
     this.tickets.push(ticket);
 
+    return ticket;
+  }
+
+  //---- Update ticket -------
+  update(id: number, updateTicketsDto: UpdateTicketsDto) {
+    const ticket = this.findOne(id);
+    Object.assign(ticket, updateTicketsDto);
     return ticket;
   }
 }

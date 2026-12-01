@@ -4,6 +4,7 @@ import {
   Get,
   Param,
   ParseIntPipe,
+  Patch,
   Post,
   Query,
 } from '@nestjs/common';
@@ -11,6 +12,7 @@ import { TicketsService } from './tickets.service.js';
 import { Ticket } from './ticket.interface.js';
 import { CreateTicketDto } from './dto/create-ticket.dto.js';
 import { FilterTicketsQueryDto } from './dto/filter-tickets-query.dto.js';
+import { UpdateTicketsDto } from './dto/update-tickets.dto.js';
 // This is controller route
 @Controller('tickets')
 export class TicketsController {
@@ -20,13 +22,10 @@ export class TicketsController {
   // This is my get route in controller
 
   //get url data from postman using @Query
- @Get()
-findAll(@Query() filters: FilterTicketsQueryDto) {
-  return this.TicketsService.findAll(
-    filters.status,
-    filters.priority,
-  );
-}
+  @Get()
+  findAll(@Query() filters: FilterTicketsQueryDto) {
+    return this.TicketsService.findAll(filters.status, filters.priority);
+  }
 
   //Retrvie single tricket
   @Get(':id')
@@ -38,7 +37,16 @@ findAll(@Query() filters: FilterTicketsQueryDto) {
   @Post()
 
   //@Body mardome client teke data nitechi
-  Create(@Body() CreateTicketDto: CreateTicketDto) {
+  create(@Body() CreateTicketDto: CreateTicketDto) {
     return this.TicketsService.create(CreateTicketDto);
+  }
+
+  //update ticket data
+  @Patch(':id')
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateTicketsDto: UpdateTicketsDto,
+  ) {
+    return this.TicketsService.update(id, updateTicketsDto);
   }
 }
