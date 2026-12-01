@@ -7,12 +7,14 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import { TicketsService } from './tickets.service.js';
 import { Ticket } from './ticket.interface.js';
 import { CreateTicketDto } from './dto/create-ticket.dto.js';
 import { FilterTicketsQueryDto } from './dto/filter-tickets-query.dto.js';
 import { UpdateTicketsDto } from './dto/update-tickets.dto.js';
+import { StaffGuard } from './guards/staff.guard.js';
 // This is controller route
 @Controller('tickets')
 export class TicketsController {
@@ -51,6 +53,8 @@ export class TicketsController {
   }
 
   //-----ei route e hit korle status closed hoye jabe------
+  @UseGuards(StaffGuard)
+  //ei route ta access korte parbe jodi postman headers key=x-staff-key and value =helpdesk-staff-secret > eta dile coled hobe
   @Patch(':id/close')
   closeTicket(@Param('id', ParseIntPipe) id: number) {
     return this.TicketsService.closeTicket(id);
