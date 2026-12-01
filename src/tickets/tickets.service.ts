@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Ticket } from './ticket.interface.js';
 @Injectable()
 export class TicketsService {
@@ -70,32 +70,33 @@ export class TicketsService {
       priority: 'high',
       status: 'open',
       createdAt: '2026-09-08T07:50:00.00Z',
-    },
-    {
-      id: 9,
-      subject: 'Incorrect user information displayed',
-      description: 'The profile page displays incorrect user information.',
-      priority: 'low',
-      status: 'closed',
-      createdAt: '2026-09-09T13:40:00.00Z',
-    },
-    {
-      id: 10,
-      subject: 'Search functionality not working',
-      description: 'Users cannot find tickets using the search functionality.',
-      priority: 'medium',
-      status: 'open',
-      createdAt: '2026-09-10T15:25:00.00Z',
-    },
+    }
   ];
 
+  //GEt all tickets
 
-  findAll() {
-    return this.tickets;
+  findAll(status?: Ticket['status'] , priority?: Ticket['priority']) {
+    let tickets = this.tickets;
+    
+    if(status){
+        //postman teke asa jei status gola match korbo segola rakbo
+        tickets = tickets.filter((ticket)=> ticket.status === status)
+    }
+
+    if(priority){
+        tickets= tickets.filter((ticket)=> ticket.priority === priority)
+    }
+
+    return tickets;
   }
   
   //get single triket
-  findOne(id: number){
-    return this.tickets.find((ticket)=> ticket.id === id)
+  findOne (id:number){
+    const ticket = this.tickets.find((ticket)=> ticket.id === id);
+    if(!ticket){
+        throw new NotFoundException(`Ticket With Id ${id} Not Found`)
+    }
+
+    return ticket;
   }
 }
