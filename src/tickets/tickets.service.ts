@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Ticket } from './ticket.interface.js';
 import { CreateTicketDto } from './dto/create-ticket.dto.js';
 import { UpdateTicketsDto } from './dto/update-tickets.dto.js';
@@ -87,10 +91,20 @@ export class TicketsService {
   //---- Update ticket -------
   update(id: number, updateTicketsDto: UpdateTicketsDto) {
     const ticket = this.findOne(id);
-    if(ticket.status === "closed"){
-      throw new BadRequestException("Colsed ticket can not be updated")
+    if (ticket.status === 'closed') {
+      throw new BadRequestException('Colsed ticket can not be updated');
     }
     Object.assign(ticket, updateTicketsDto);
+    return ticket;
+  }
+
+  closeTicket(id: number) {
+    const ticket = this.findOne(id);
+    if (ticket.status === 'closed') {
+      throw new BadRequestException('Ticket is alredy colsed');
+    }
+
+    ticket.status = 'closed';
     return ticket;
   }
 }

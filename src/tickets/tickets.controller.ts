@@ -49,4 +49,10 @@ export class TicketsController {
   ) {
     return this.TicketsService.update(id, updateTicketsDto);
   }
+
+  //-----ei route e hit korle status closed hoye jabe------
+  @Patch(':id/close')
+  closeTicket(@Param('id', ParseIntPipe) id: number) {
+    return this.TicketsService.closeTicket(id);
+  }
 }
